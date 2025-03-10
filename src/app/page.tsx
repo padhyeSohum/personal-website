@@ -4,9 +4,6 @@ import { SiGithub, SiDevpost, SiLinkedin } from "react-icons/si";
 import Name from "@/components/name";
 
 export default function Home() {
-    const fName = Array.from('Sohum');
-    const lName = Array.from('Padhye');
-
     const socials = [
         {
             'link': 'https://linkedin.com/in/sohum-padhye',
