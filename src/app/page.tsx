@@ -286,8 +286,8 @@ export default function Home() {
                         Hi! 👋 Welcome to my website. <br/><br/>
                         {`I'm Sohum, a high-school developer based in Ontario, Canada, who finds joy in building applications and user experiences. 
                         I mainly develop web applications, but I have also been learning about data structures and algorithms (mainly through 
-                        solving problems), artificial intelligence, and reinforcement learning. <br/><br/>
-                        I made this website so you can learn more about me, my interests, hobbies, and skills. On this site, you can find 
+                        solving problems), artificial intelligence, and reinforcement learning.`} <br/><br/>
+                        {`I made this website so you can learn more about me, my interests, hobbies, and skills. On this site, you can find 
                         my tech stack, some hackathons I've attended, recent projects that I've made, more about my hobbies, and a little bit 
                         about who I am, personally. `}<br/><br/>
                         If you want a quick rundown:
