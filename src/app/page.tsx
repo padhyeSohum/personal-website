@@ -164,7 +164,7 @@ export default function Home() {
         {
             "name": "Digital Announcements System",
             "description": "Using ReactJS, I co-created an end-to-end announcements system on my school's website. This project made creating and approving announcements much easier for both students and teachers.",
-            "imageName": "",
+            "imageName": "announcements.png",
             "link": "https://github.com/JohnfraserSAC/johnfrasersac",
         },
         {
