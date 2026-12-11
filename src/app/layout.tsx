@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+
+import { BackgroundSlideshow } from "@/components/layout/background-slideshow";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { assetFolders } from "@/config/assets";
+import { site } from "@/config/site";
+import { listImages } from "@/lib/public-files";
+
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = Inter({
+    subsets: ["latin"],
+    variable: "--font-inter",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Sohum Padhye",
-  description: "My Personal Website",
+    title: site.name,
+    description: site.description,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    return (
+        <html lang="en" className={inter.variable}>
+            <body className="font-sans antialiased">
+                <BackgroundSlideshow images={listImages(assetFolders.background)} />
+                <Navbar />
+                <main>{children}</main>
+                <Footer />
+            </body>
+        </html>
+    );
 }

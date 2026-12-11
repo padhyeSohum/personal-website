@@ -1,0 +1,57 @@
+/* The timeline's dots: all the same solid grey. */
+
+.dot {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    /* The grey of the line, made solid so the background doesn't show through. */
+    background: color-mix(in srgb, rgb(var(--fg)) 30%, rgb(var(--ink-900)));
+}
+
+/* A short yellow outline when a "Used in" link in My Stack jumps to this card. (On a
+   pseudo-element, so it doesn't clash with the card's own fade-in animation.) */
+.card {
+    position: relative;
+}
+
+.card:target::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid rgb(var(--accent));
+    border-radius: inherit;
+    pointer-events: none;
+    animation: flash 2.4s ease-out forwards;
+}
+
+@keyframes flash {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/*
+ * Each job's card and dates fade and slide in as they scroll into view, in browsers that support
+ * scroll-driven animations (others simply show them). It follows the scroll position, so it
+ * reverses when you scroll back up. The dots don't animate.
+ */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+}

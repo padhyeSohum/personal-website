@@ -1,0 +1,60 @@
+/*
+ * A short yellow trail that travels around the border. A conic gradient (transparent, fading
+ * into a bright head) spins behind a mask that only lets the border's edge show through.
+ */
+
+.trail {
+    --trail-width: 2px;
+    /* Time for one full lap. */
+    --trail-duration: 12s;
+
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    /* Soft glow around the trail. (On this wrapper, because a filter on the masked ring itself
+       would be masked away.) */
+    filter: drop-shadow(0 0 5px rgb(var(--accent) / 0.6));
+}
+
+.ring {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    padding: var(--trail-width);
+    /* Show only the padding: the whole box minus the (rounded) content box. */
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+.ring::before {
+    content: "";
+    position: absolute;
+    /* Big enough to still cover the corners while it rotates. */
+    inset: -25%;
+    background: conic-gradient(
+        transparent 0turn 0.68turn,
+        rgb(var(--accent) / 0.15) 0.8turn,
+        rgb(var(--accent)) 1turn
+    );
+    animation: lap var(--trail-duration) linear infinite;
+}
+
+@keyframes lap {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ring::before {
+        animation: none;
+    }
+}

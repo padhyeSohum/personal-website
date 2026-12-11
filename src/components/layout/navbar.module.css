@@ -1,0 +1,38 @@
+/*
+ * The notch: rounded at the bottom, and flaring into the top edge of the screen with a small
+ * inward curve on each side ("ears"), like the cut-out on a MacBook or iPhone screen.
+ */
+
+.notch {
+    --notch-color: rgb(var(--ink-950));
+    /* Radius of the inward curves where the notch meets the top edge. */
+    --ear: 0.75rem;
+
+    position: relative;
+    background: var(--notch-color);
+    border-bottom-left-radius: 1.25rem;
+    border-bottom-right-radius: 1.25rem;
+    /* A soft shadow so it reads as a solid piece over the page (it also follows the ears). */
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.35));
+}
+
+/* Each ear is a small square beside the notch, filled except for a quarter circle cut out of
+   its lower outer corner, which leaves the inward curve. */
+.notch::before,
+.notch::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: var(--ear);
+    height: var(--ear);
+}
+
+.notch::before {
+    right: 100%;
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--ear) - 0.5px), var(--notch-color) var(--ear));
+}
+
+.notch::after {
+    left: 100%;
+    background: radial-gradient(circle at 100% 100%, transparent calc(var(--ear) - 0.5px), var(--notch-color) var(--ear));
+}

@@ -1,0 +1,35 @@
+/*
+ * Spider-Verse-style glitch: a red and a cyan copy of the word sit slightly offset behind it
+ * (like misregistered print). This file is only the resting look; the glitched frames (the
+ * copies tearing into offset slices while the word jitters) are set at random moments by
+ * emphasis.tsx, and every change is a hard cut, like hand-drawn frames.
+ */
+
+.glitch {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+}
+
+.text {
+    position: relative;
+    display: inline-block;
+}
+
+.layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.layerRed {
+    color: #ff3d6e;
+    transform: translate(-0.05em, 0.015em);
+}
+
+.layerCyan {
+    color: #22d8ff;
+    transform: translate(0.05em, -0.015em);
+}
